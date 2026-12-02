@@ -2,18 +2,26 @@
   --red: #b3121b;
   --red-dark: #8c0d14;
   --green: #1f5f3a;
-  --gold: #e3b341;
+  --green-dark: #184b2e;
+  --gold: #e3a92b;
   --ink: #1d1d1f;
   --muted: #5d6066;
+  --line: #e3dccf;
   --paper: #fffdf8;
   --bg: #f4efe6;
-  --word: rgba(255, 214, 102, 0.55);
-  --active: rgba(255, 170, 0, 0.75);
-  --radius: 10px;
+  --word: rgba(255, 205, 80, 0.5);
+  --active: rgba(255, 170, 0, 0.78);
+  --radius: 14px;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  /* Never a sideways scrollbar, whatever the content does */
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -21,168 +29,101 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at 20% 0%, rgba(179, 18, 27, 0.08), transparent 40%),
-    radial-gradient(circle at 90% 10%, rgba(31, 95, 58, 0.08), transparent 35%),
+    radial-gradient(1200px 500px at 15% -10%, rgba(179, 18, 27, 0.09), transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, rgba(31, 95, 58, 0.09), transparent 55%),
     var(--bg);
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 /* ------------------------------------------------------------ header */
 
 .masthead {
-  max-width: 980px;
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 24px 16px 8px;
+  padding: 28px 16px 14px;
   text-align: center;
 }
 
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
 .masthead h1 {
-  margin: 0 0 6px;
-  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  margin: 0 0 8px;
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  line-height: 1.1;
   color: var(--red);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
 .lead {
   margin: 0 auto;
-  max-width: 640px;
+  max-width: 600px;
   color: var(--muted);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .closing {
-  margin: 6px 0 0;
-  font-weight: 600;
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(31, 95, 58, 0.1);
   color: var(--green);
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
-main {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0 16px;
+.closing:empty {
+  display: none;
 }
 
 /* ------------------------------------------------------------ toolbar */
 
-.toolbar {
+.bar-wrap {
   position: sticky;
   top: 0;
   z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px 16px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
-  justify-content: center;
-  padding: 10px 0;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(6px);
-}
-
-button {
-  font: inherit;
-  font-weight: 600;
-  border: 1px solid #d8d2c6;
-  background: #fff;
-  color: var(--ink);
-  padding: 8px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
-}
-
-button:hover:not(:disabled) {
-  background: #f6f2ea;
-}
-
-button:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
-}
-
-button.primary {
-  background: var(--green);
-  border-color: var(--green);
-  color: #fff;
-}
-
-button.primary:hover:not(:disabled) {
-  background: #184b2e;
-}
-
-button.accent {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
-}
-
-button.accent:hover:not(:disabled) {
-  background: var(--red-dark);
-}
-
-button.danger {
-  background: #fff;
-  border-color: var(--red);
-  color: var(--red);
-}
-
-button.quiet {
-  border-color: transparent;
-  background: transparent;
-  color: var(--muted);
-}
-
-.zoom {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.zoom button {
-  width: 36px;
-  padding: 6px 0;
-}
-
-#zoom-level {
-  min-width: 52px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
-/* ------------------------------------------------------------ status */
-
-.status {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-  align-items: center;
-  justify-content: center;
-  margin: 2px 0 12px;
+  justify-content: space-between;
+  gap: 8px 16px;
 }
 
 .hidden-word {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  min-width: 0;
 }
 
 .hidden-word .label {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
 .letters {
-  display: inline-flex;
+  display: flex;
   gap: 3px;
 }
 
@@ -192,62 +133,148 @@ button.quiet {
   height: 32px;
   padding: 0;
   border-radius: 6px;
-  border: 1.5px solid #e2b4b7;
-  background: #fde8e9;
-  font-weight: 800;
-  font-size: 1rem;
+  border: 1.5px solid #e6b9bc;
+  background: #fdeced;
+  color: var(--ink);
+  font: 800 1rem/1 system-ui, sans-serif;
+  cursor: pointer;
 }
 
 .slot::before {
   content: attr(data-n);
   position: absolute;
-  top: 1px;
+  top: 2px;
   left: 3px;
   font-size: 0.55rem;
   font-weight: 700;
   color: var(--red);
 }
 
-.progress {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.slot:hover {
+  border-color: var(--red);
 }
 
-.bar {
-  width: 120px;
-  height: 8px;
-  border-radius: 99px;
-  background: #e4ddd0;
-  overflow: hidden;
+.actions-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #d8d0c1;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f7f2e8;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn:focus-visible,
+.slot:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.btn.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.btn.accent {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.btn.accent:hover:not(:disabled) {
+  background: var(--red-dark);
+}
+
+.btn.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.btn.icon {
+  width: 40px;
+  padding: 0;
+}
+
+.btn.icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn.icon svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.progress {
+  height: 3px;
 }
 
 #progress-bar {
   display: block;
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--green), #3f9a63);
-  transition: width 0.25s;
+  background: linear-gradient(90deg, var(--green), #48a46b);
+  transition: width 0.3s;
 }
 
 /* ------------------------------------------------------------ puzzle */
 
-.scroller {
-  overflow: auto;
-  border-radius: var(--radius);
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.12);
-  background: #fff;
-  -webkit-overflow-scrolling: touch;
-  max-height: calc(100vh - 120px);
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
 }
 
+/* The puzzle is part of the page: no box of its own that scrolls. */
 .puzzle {
   position: relative;
   width: 100%;
-  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 12px 40px rgba(60, 30, 10, 0.12);
 }
 
 .puzzle img {
@@ -255,7 +282,8 @@ button.quiet {
   width: 100%;
   height: 100%;
   user-select: none;
-  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .grid {
@@ -264,25 +292,25 @@ button.quiet {
 
 .cell {
   position: absolute;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(var(--square, 40px) * 0.1);
   font-family: "Arial Black", "Segoe UI", Arial, sans-serif;
   font-weight: 800;
-  /* ~55 % of a square (set from JS). maximum-scale=1 in the viewport stops iOS
-     zooming in on focus, so this can go below 16px; people can still pinch-zoom. */
-  font-size: max(10px, calc(var(--cell-font, 1) * 1px));
-  color: #10203a;
-  text-transform: uppercase;
-  caret-color: transparent;
-  outline: none;
-  cursor: pointer;
+  font-size: calc(var(--square, 40px) * 0.56);
   line-height: 1;
-  /* Sit a little low so the red number in the corner stays visible */
-  padding-top: 0.18em;
+  color: #10203a;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.12s;
+}
+
+.cell:hover {
+  background: rgba(255, 205, 80, 0.22);
 }
 
 .cell.in-word {
@@ -294,6 +322,38 @@ button.quiet {
   box-shadow: inset 0 0 0 2px #c77800;
 }
 
+/* Without focus the selection stays visible, just quieter */
+.puzzle:not(.focused) .cell.active {
+  background: var(--word);
+  box-shadow: inset 0 0 0 2px rgba(199, 120, 0, 0.6);
+}
+
+/* The keyboard's target: sits on the chosen square, invisible. 16px stops iOS zooming in. */
+.entry {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.progress-text {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .load-error {
   text-align: center;
   color: var(--red);
@@ -303,12 +363,19 @@ button.quiet {
 /* ------------------------------------------------------------ footer */
 
 .footer {
-  max-width: 980px;
-  margin: 24px auto 40px;
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 28px auto 40px;
   padding: 0 16px;
   text-align: center;
   font-size: 0.85rem;
   color: var(--muted);
+  line-height: 1.5;
+}
+
+.footer p {
+  margin: 4px 0;
 }
 
 .footer a {
@@ -319,20 +386,22 @@ button.quiet {
 
 .dialog {
   border: 0;
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 0;
   width: min(460px, calc(100vw - 32px));
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-height: calc(100dvh - 32px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
   background: var(--paper);
   color: var(--ink);
 }
 
 .dialog::backdrop {
-  background: rgba(20, 10, 10, 0.45);
+  background: rgba(25, 12, 10, 0.45);
+  backdrop-filter: blur(2px);
 }
 
 .dialog-body {
-  padding: 22px 22px 18px;
+  padding: 24px 24px 20px;
 }
 
 .dialog h2 {
@@ -343,15 +412,19 @@ button.quiet {
 
 .dialog p,
 .dialog li {
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .dialog ul {
   padding-left: 20px;
 }
 
+.dialog li + li {
+  margin-top: 6px;
+}
+
 .dialog .big {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 800;
   margin: 4px 0;
   color: var(--green);
@@ -366,12 +439,12 @@ button.quiet {
   flex-wrap: wrap;
   gap: 8px;
   justify-content: flex-end;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 form label {
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -380,9 +453,9 @@ form input:not([type="checkbox"]) {
   display: block;
   width: 100%;
   margin-top: 4px;
-  padding: 10px 12px;
-  border: 1px solid #cfc8bb;
-  border-radius: 8px;
+  padding: 11px 12px;
+  border: 1px solid #cfc7b8;
+  border-radius: 10px;
   font: inherit;
   font-size: 16px;
   background: #fff;
@@ -395,7 +468,7 @@ form input:focus {
 
 form .consent {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   align-items: flex-start;
   font-weight: 400;
   font-size: 0.85rem;
@@ -403,10 +476,11 @@ form .consent {
 }
 
 form .consent input {
-  margin-top: 3px;
+  margin-top: 2px;
   width: 18px;
   height: 18px;
   flex: none;
+  accent-color: var(--green);
 }
 
 .hp {
@@ -429,7 +503,7 @@ form .consent input {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
   transform: translate(-50%, 40px);
   opacity: 0;
   background: #222;
@@ -447,21 +521,21 @@ form .consent input {
   transform: translate(-50%, 0);
 }
 
-/* ------------------------------------------------------------ snow */
+/* ------------------------------------------------------------ snow (behind the page) */
 
 .snow {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 30;
+  z-index: 0;
 }
 
 .snow span {
   position: absolute;
   top: -24px;
   color: #fff;
-  text-shadow: 0 0 3px rgba(120, 140, 170, 0.6);
+  text-shadow: 0 0 3px rgba(120, 140, 170, 0.55);
   animation-name: fall, sway;
   animation-timing-function: linear, ease-in-out;
   animation-iteration-count: infinite, infinite;
@@ -483,23 +557,52 @@ form .consent input {
   }
 }
 
-@media (max-width: 640px) {
+/* ------------------------------------------------------------ phones */
+
+@media (max-width: 720px) {
   .masthead {
-    padding-top: 16px;
+    padding: 18px 16px 10px;
   }
   .lead {
     font-size: 0.92rem;
   }
-  button {
-    padding: 7px 11px;
-    font-size: 0.92rem;
+  .toolbar {
+    padding: 8px 12px;
+    justify-content: center;
+  }
+  .hidden-word {
+    width: 100%;
+    justify-content: center;
+  }
+  .hidden-word .label {
+    display: none;
   }
   .slot {
-    width: 24px;
-    height: 28px;
-    font-size: 0.9rem;
+    width: min(30px, calc((100vw - 60px) / 10));
+    height: 30px;
+    font-size: 0.95rem;
   }
-  .scroller {
-    max-height: none;
+  .actions-row {
+    width: 100%;
+    justify-content: center;
+  }
+  .btn {
+    height: 38px;
+    padding: 0 14px;
+  }
+  .btn.icon {
+    width: 38px;
+  }
+  main {
+    padding: 10px 8px 0;
+  }
+  .puzzle {
+    border-radius: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
