@@ -1,57 +1,11 @@
-# Python
+# Answers never go in this (public) repository: the solution is given to the
+# functions as the PUZZLE_SOLUTION environment variable.
+puzzle/*/private/
+
+node_modules/
+.netlify/
+.env
+coverage/
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-build/
-develop-eggs/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environment
-venv/
-ENV/
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-*.code-workspace
-
-# Netlify
-.netlify
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Node.js
-node_modules/
-package-lock.json
-
-# Environment variables
-.env
-
-# Build output
-dist/
-
-# Test artifacts
-coverage/
-.pytest_cache/
-playwright-report/
-test-results/
-*.pyc
-__pycache__/

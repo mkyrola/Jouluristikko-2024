@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jouluristikko",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "netlify-cli@latest", "dev", "--offline", "--port", "8888", "--no-open"],
+      "port": 8888
+    }
+  ]
+}

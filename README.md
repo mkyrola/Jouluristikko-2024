@@ -1,91 +1,57 @@
-# Seemoto Jouluristikko 2024
+# Seemoto Jouluristikko
 
-🎄 Interactive Finnish Christmas crossword puzzle for Seemoto's 2024 holiday campaign.
+Seemoton joulun digiristikko ja arvonta. Each year gets its own Netlify site and
+subdomain (joulu2025.seemoto.com, joulu2026.seemoto.com, …). The `master` branch is
+the 2025 version; `joulu2026` is this one.
 
-> **See [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) for comprehensive details about the project, features, and architecture.**
+## How it works
 
-## Quick Start
+- `site/` is the whole page (plain HTML/CSS/JS, no build step). It gets only the
+  **layout**: which squares take a letter, the words and the hidden-word squares.
+  The answers are never sent to the browser.
+- `netlify/functions/check.mjs` (`POST /api/check`) scores the grid on the server and
+  returns only the percentage and whether the hidden word is right.
+- `netlify/functions/submit.mjs` (`POST /api/submit`) re-scores the grid, requires the
+  hidden word and at least `minPercent` % right, allows one entry per email address
+  (Netlify Blobs store `entries-<year>`, durable across instances and deploys), and
+  files the entry as a Zoho Desk ticket "Jouluristikko <year> - <name>" in the same
+  department and under the same contact as earlier years. Closed after `closesAt`.
+- `site/data/event<year>.json` has the title, closing time, prize text and minimum
+  percentage. The functions read the same file.
 
-### Production (Netlify)
+## A new year
 
-The app is deployed automatically from the `dist/` folder on push to `master`.
+1. Put the designer's empty puzzle in `puzzle/<year>/SeemotoJoulu<year>.pdf` and the
+   filled grid in `puzzle/<year>/private/SeemotoJoulu<year>-Ratkaisu.pdf`
+   (`private/` is git-ignored: **this repository is public**).
+2. `python scripts/build-puzzle.py <year>` (needs poppler on PATH, Pillow, numpy).
+   It finds the grid from the ruled lines, reads the letters from the solution PDF,
+   checks that every letter square is an empty square in the image, reads the red
+   numbers 1..N as the hidden word, and writes the image, the layout JSON and
+   `puzzle/<year>/private/solution.txt`.
+3. Change `YEAR` in `site/js/main.js`, the file names in `netlify/lib/event.mjs`,
+   the texts in `site/index.html`, and `site/data/event<year>.json`.
+4. New Netlify site, environment variables (below), custom domain
+   `joulu<year>.seemoto.com`, and a CNAME in Cloudflare (DNS only) to the site's
+   `*.netlify.app` name.
+5. In the webshop (seemoto-commerce) update `app/utils/jouluristikko.ts`: the snow,
+   side button, promo and Seemobotti greeting turn on and off by its dates.
 
-### Local Development (Flask)
+## Environment variables (Netlify, Functions scope)
 
-```bash
-# Install dependencies
-pip install -r requirements.txt
+| Name | |
+| --- | --- |
+| `PUZZLE_SOLUTION` | contents of `puzzle/<year>/private/solution.txt` |
+| `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN` | needs `Desk.tickets.ALL` |
+| `ZOHO_ORG_ID` | Desk org id (defaults to 22905616) |
 
-# Create .env file with Zoho credentials
-# See Zoho Configuration section below
-
-# Run Flask server
-python src/crossword.py
-
-# Open http://localhost:5000
-```
-
-## Zoho Configuration
-
-To enable ticket creation in Zoho Desk, you need to configure OAuth credentials:
-
-1. Create a `.env` file in the project root:
-
-```env
-ZOHO_CLIENT_ID=your_client_id_here
-ZOHO_CLIENT_SECRET=your_client_secret_here
-ZOHO_REFRESH_TOKEN=your_refresh_token_here
-ZOHO_ORG_ID=22905616
-```
-
-2. Get your Zoho Desk OAuth credentials:
-
-   - Go to Zoho Desk Console → Settings → Developers → API
-   - Create a new self-client application
-   - Note down the Client ID and Client Secret
-   - Generate a refresh token using the OAuth playground
-
-3. The system will automatically:
-   - Cache access tokens in memory to minimize API calls
-   - Refresh tokens when they expire (5 minutes before expiry)
-   - Create or find contacts in Zoho when users submit
-   - Generate HTML-formatted tickets in the specified department
-
-## Project Structure
+## Local
 
 ```
-├── dist/                 # Production build (Netlify)
-│   ├── css/style.css
-│   ├── js/main.js
-│   ├── data/puzzle2024.json
-│   ├── images/image.jpg
-│   └── index.html
-├── src/
-│   └── crossword.py      # Flask backend (dev only)
-├── static/               # Source files
-│   ├── css/style.css
-│   └── js/main.js
-├── templates/
-│   └── index.html        # Flask template
-├── netlify.toml
-└── requirements.txt
+npm install
+npm test            # node --test
+npx netlify-cli dev # http://localhost:8888, reads .env (PUZZLE_SOLUTION, fake Zoho values)
 ```
 
-## Features
-
-- 🧩 35-word Finnish crossword puzzle
-- 🔤 Hidden solution word: 7 letters
-- 💾 Progress saved to localStorage
-- 📱 Responsive design
-- 📧 Submission form with webhook integration
-
-## Tech Stack
-
-- **Frontend**: Vanilla JS, HTML5, CSS3
-- **Backend (dev)**: Flask
-- **Deployment**: Netlify
-- **Webhook**: Make.com
-
----
-
-_Seemoto / MeshWorks Wireless Oy - Finland_
+With fake Zoho values a correct entry ends in "tallennus epäonnistui" (502) and the
+email is released again, which is the intended behaviour when Desk is down.

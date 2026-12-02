@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Seemoto Jouluristikko 2026</title>
+    <meta name="description" content="Ratkaise Seemoton jouluristikko 2026 ja osallistu arvontaan." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Seemoto Jouluristikko 2026" />
+    <meta property="og:description" content="Ratkaise ristikko suoraan selaimessa ja osallistu arvontaan. Hyvää joulua apteekkiin!" />
+    <meta property="og:image" content="https://joulu2026.seemoto.com/images/og2026.jpg" />
+    <meta property="og:url" content="https://joulu2026.seemoto.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#b3121b" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E" />
+    <link rel="preload" as="image" href="images/ristikko2026.webp" type="image/webp" />
+    <link rel="stylesheet" href="css/style.css?v=2026.1" />
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <h1>Seemoto Jouluristikko 2026</h1>
+      <p class="lead">Ratkaise ristikko, ja kun ratkaisusana on oikein, osallistut arvontaan. <span id="prize"></span></p>
+      <p class="closing" id="closing"></p>
+    </header>
+
+    <main>
+      <div class="toolbar" role="toolbar" aria-label="Ristikon toiminnot">
+        <button type="button" id="check-button" class="primary">Tarkista</button>
+        <button type="button" id="submit-button" class="accent">Lähetä vastaus</button>
+        <button type="button" id="instructions-button">Ohjeet</button>
+        <button type="button" id="share-button">Jaa</button>
+        <button type="button" id="clear-button" class="quiet">Tyhjennä</button>
+        <span class="zoom" role="group" aria-label="Koko">
+          <button type="button" id="zoom-out-button" aria-label="Pienennä">−</button>
+          <span id="zoom-level" aria-live="polite">100 %</span>
+          <button type="button" id="zoom-in-button" aria-label="Suurenna">+</button>
+        </span>
+      </div>
+
+      <div class="status" aria-live="polite">
+        <div class="hidden-word">
+          <span class="label">Ratkaisusana</span>
+          <span id="hidden-word" class="letters"></span>
+        </div>
+        <div class="progress">
+          <span id="progress-text">0 / 0</span>
+          <span class="bar"><span id="progress-bar"></span></span>
+        </div>
+      </div>
+
+      <div class="scroller" id="scroller">
+        <div class="puzzle" id="puzzle">
+          <picture>
+            <source srcset="images/ristikko2026.webp" type="image/webp" />
+            <img id="puzzle-image" src="images/ristikko2026.jpg" alt="Seemoto Jouluristikko 2026: vihjeet ja ruudukko" />
+          </picture>
+          <div id="grid" class="grid" role="grid" aria-label="Ristikon ruudut"></div>
+        </div>
+      </div>
+      <p id="load-error" class="load-error" hidden>Ristikon lataus epäonnistui. Lataa sivu uudelleen.</p>
+    </main>
+
+    <footer class="footer">
+      <p>Seemoto – langaton lämpötilan valvonta apteekeille. <a href="https://www.seemotoapteekeille.com/" target="_blank" rel="noopener">seemotoapteekeille.com</a></p>
+      <p>Ristikko ei käytä evästeitä. Keskeneräinen ratkaisu tallentuu vain omaan selaimeesi.</p>
+    </footer>
+
+    <dialog id="dialog" class="dialog"></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/main.js?v=2026.1"></script>
+  </body>
+</html>
